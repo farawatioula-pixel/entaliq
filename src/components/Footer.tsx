@@ -36,18 +36,21 @@ export default function Footer() {
               {t("getInvolved")}
             </p>
             <ul className="mt-4 space-y-2 text-sm">
-              <li><Link href="/register" className="hover:text-white">{t("registerPlenary")}</Link></li>
-              <li><Link href="/summit" className="hover:text-white">{t("applyTraining")}</Link></li>
+              <li><Link href="/marketplace" className="hover:text-white">{t("registerPlenary")}</Link></li>
+              <li><Link href="/start?door=sell" className="hover:text-white">{t("applyTraining")}</Link></li>
+              <li><Link href="/guides" className="hover:text-white">{t("guides")}</Link></li>
               <li><Link href="/partners#partner-with-us" className="hover:text-white">{t("partnerWithUs")}</Link></li>
             </ul>
           </div>
 
           <div>
             <p className="font-display text-sm font-bold uppercase tracking-wide text-white">
-              {t("location")}
+              {t("summitHeading")}
             </p>
             <ul className="mt-4 space-y-2 text-sm">
-              <li>{t("locationValue")}</li>
+              <li><Link href="/summit" className="hover:text-white">{t("summitRecap")}</Link></li>
+              <li><Link href="/summit/news" className="hover:text-white">{t("summitNews")}</Link></li>
+              <li className="pt-2">{t("locationValue")}</li>
             </ul>
           </div>
         </div>
