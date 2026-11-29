@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Mountaliq 2026 | The Arab Summit for Digital Economy Skills, Amman",
-    "description": "Mountaliq 2026: The Arab Summit for Digital Economy Skills. Sell. Create. Build. An annual summit and hands-on training program in Amman.",
-    "ogDescription": "Sell. Create. Build. Hundreds of participants trained on the internet skills to start earning online, anywhere."
+    "title": "Mountaliq | Hire trained freelancers in Jordan and the Arab region",
+    "description": "Mountaliq is a freelance marketplace for young Arab talent trained in design, marketing, content, e-commerce, programming and AI services. Hire them, or sell your own skills.",
+    "ogDescription": "Hire freelancers trained by Mountaliq, or sell your own digital skills."
   },
   "nav": {
     "home": "Home",
@@ -21,7 +21,8 @@
     "signUpCta": "Sign up",
     "joinCta": "Join",
     "buyCta": "Buy",
-    "sellCta": "Sell"
+    "sellCta": "Sell",
+    "news": "In the news"
   },
   "common": {
     "close": "Close",
@@ -39,26 +40,30 @@
     "ecommerce": "E-commerce"
   },
   "footer": {
-    "tagline": "The Arab Summit for Digital Economy Skills. Digital skills, freelance opportunities.",
+    "tagline": "A freelance marketplace for young Arab talent trained in the digital economy.",
     "platform": "Platform",
     "about": "About",
     "tracks": "Tracks",
     "trainers": "Trainers",
     "partners": "Partners",
-    "getInvolved": "Get involved",
-    "registerPlenary": "Register for the ceremony",
-    "applyTraining": "Training days",
+    "getInvolved": "Marketplace",
+    "registerPlenary": "Browse services",
+    "applyTraining": "Sell your skills",
     "partnerWithUs": "Partner with us",
     "location": "Location",
-    "locationValue": "Hilton Amman Hotel, Jordan",
+    "locationValue": "Amman, Jordan",
     "copyright": "© {year} Mountaliq, Mixed Sources Impact. All rights reserved.",
-    "ammanJordan": "Amman · Jordan"
+    "ammanJordan": "Amman · Jordan",
+    "summitHeading": "Summit 2026",
+    "summitRecap": "Summit recap",
+    "summitNews": "In the news",
+    "guides": "Guides"
   },
   "launchCta": {
-    "eyebrow": "Mixed Sources Impact · 2026",
+    "eyebrow": "Mountaliq marketplace",
     "heading": "Ready to launch?",
-    "subheading": "Mountaliq 2026",
-    "cta": "Lock In Your Partnership",
+    "subheading": "Sell your skills, or hire someone who has them.",
+    "cta": "Start selling",
     "tagline1": "The Arab Summit for Digital Economy Skills.",
     "tagline2": "An annual summit and hands-on training program in Amman.",
     "sellCreateBuild": "Digital skills, freelance opportunities.",
@@ -68,7 +73,7 @@
     "partnerWithUs": "Partner With Us →"
   },
   "home": {
-    "heroBrand": "Mountaliq | The Arab Summit for Digital Economy Skills in Amman",
+    "heroBrand": "Mountaliq | Freelance marketplace for trained Arab talent",
     "heroHeadline": "Hire freelancers, get the best services",
     "summitBadge": "Mountaliq 2026 · Nov 20, 21 & 29 · Hilton Amman",
     "summitBadgeCta": "About the Summit",
@@ -95,7 +100,12 @@
     "summitBannerHeading": "Register to attend the summit's closing session",
     "summitBannerBody": "The closing ceremony and national dialogue session on AI for job creation in Jordan, at the Hilton Amman Hotel. Seats are limited.",
     "summitBannerCta": "Register now",
-    "summitBannerEyebrow": "Sunday 29 November 2026 · 10:00 AM – 1:00 PM · Hilton Amman"
+    "summitBannerEyebrow": "Sunday 29 November 2026 · 10:00 AM – 1:00 PM · Hilton Amman",
+    "summitRecapEyebrow": "Mountaliq Summit 2026 · Concluded",
+    "summitRecapHeading": "The summit is done. The work starts now.",
+    "summitRecapBody": "The Arab Summit for Digital Economy Skills closed in Amman on 29 November. Its trainees are now selling their services here.",
+    "summitRecapCta": "Summit recap",
+    "summitNewsCta": "In the news"
   },
   "aboutPage": {
     "metaTitle": "About, Mountaliq 2026",
@@ -767,7 +777,7 @@
     "moreGuides": "More guides"
   },
   "summitPage": {
-    "eyebrow": "Mountaliq 2026",
+    "eyebrow": "Mountaliq 2026 · Concluded",
     "title": "The Arab Summit for Digital Economy Skills",
     "subtitle": "Hands-on training in modern internet skills",
     "body": "Participants go through a full rotation across four hands-on tracks, led by specialists actively working in these fields. Every participant leaves with something ready to work with in at least one track: a store, a content channel, a client pipeline, or a live AI-powered service.",
@@ -789,14 +799,19 @@
     "programme3": "Closing ceremony & national dialogue",
     "programme3Date": "Sunday 29 November · 10:00 AM – 1:00 PM",
     "programme3Body": "The closing ceremony with certificate handover and sponsor recognition, followed by a national dialogue session on AI for job creation in Jordan.",
-    "registrationClosed": "Registration closed",
+    "registrationClosed": "Completed",
     "registrationOpen": "Registration open",
     "agendaEyebrow": "Sunday 29 November 2026 · Hilton Amman",
-    "agendaTitle": "Closing ceremony agenda",
+    "agendaTitle": "Closing ceremony programme",
     "mainSession": "Panel discussion",
     "speakersEyebrow": "On stage",
     "speakersTitle": "Speakers",
-    "moderator": "Moderator"
+    "moderator": "Moderator",
+    "newsCta": "Read the press coverage",
+    "marketplaceCta": "Hire the trainees",
+    "pressEyebrow": "In the news",
+    "pressTitle": "What the press said",
+    "pressAll": "All coverage"
   },
   "forgotPasswordPage": {
     "eyebrow": "Reset your password",
@@ -951,5 +966,17 @@
     "sourceDirect": "Direct / app",
     "sourcesHeading": "Where they came from",
     "sourcesHint": "Based on the referring site. WhatsApp and most phone apps hide this, so those show as direct. Use a tagged link to tell them apart."
+  },
+  "summitNews": {
+    "metaTitle": "Mountaliq Summit 2026 in the news",
+    "metaDescription": "Press coverage of Mountaliq, the Arab Summit for Digital Economy Skills, Amman, November 2026.",
+    "eyebrow": "Mountaliq Summit 2026",
+    "title": "In the news",
+    "body": "How Jordanian media covered the Arab Summit for Digital Economy Skills, from its opening on 23 November to its close on 29 November 2026.",
+    "readOn": "Read on {outlet}",
+    "alsoIn": "Also published by",
+    "backToSummit": "Back to the summit",
+    "marketplaceCta": "Hire the trainees",
+    "headlineLang": "Headline in Arabic, as published"
   }
 }

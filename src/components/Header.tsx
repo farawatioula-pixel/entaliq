@@ -21,17 +21,18 @@ export default function Header() {
 
   const navGroups = [
     {
-      href: "/summit",
-      label: t("summit"),
-      children: [
-        { href: "/tracks", label: t("tracks") },
-        { href: "/trainers", label: t("trainers") },
-      ],
-    },
-    {
       href: "/marketplace",
       label: t("marketplace"),
       children: [{ href: "/guides", label: t("guides") }],
+    },
+    {
+      href: "/summit",
+      label: t("summit"),
+      children: [
+        { href: "/summit/news", label: t("news") },
+        { href: "/tracks", label: t("tracks") },
+        { href: "/trainers", label: t("trainers") },
+      ],
     },
   ];
 
@@ -82,8 +83,6 @@ export default function Header() {
   const sellHref = isLoggedIn
     ? "/dashboard"
     : "/start?door=sell";
-  const registerHref = "/register";
-  const isSummitPage = pathname === "/summit";
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
@@ -121,15 +120,7 @@ export default function Header() {
         </form>
 
         <div className="flex items-center gap-2">
-          {isSummitPage ? (
-            <Link
-              href={registerHref}
-              className="rounded-full bg-red px-5 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-red-dark"
-            >
-              {t("registerCta")}
-            </Link>
-          ) : (
-            <>
+          <>
               <Link
                 href={buyHref}
                 className="rounded-full border border-cyan-deep px-4 py-1.5 text-sm font-semibold text-cyan-deep transition-colors hover:bg-cyan/10"
@@ -142,8 +133,7 @@ export default function Header() {
               >
                 {t("sellCta")}
               </Link>
-            </>
-          )}
+          </>
         </div>
 
         <div className="ml-auto flex items-center gap-4">
@@ -245,17 +235,9 @@ export default function Header() {
         {isLoggedIn && <NotificationBell />}
       </div>
 
-      {/* Buy/Sell (or Register, on the summit page) row: mobile only, always visible */}
+      {/* Buy/Sell row: mobile only, always visible */}
       <div className="border-t border-line px-5 pb-3 pt-1 md:hidden">
-        {isSummitPage ? (
-          <Link
-            href={registerHref}
-            className="block rounded-full bg-red py-1.5 text-center text-sm font-semibold text-white transition-colors hover:bg-red-dark"
-          >
-            {t("registerCta")}
-          </Link>
-        ) : (
-          <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2">
             <Link
               href={buyHref}
               className="rounded-full border border-cyan-deep py-1.5 text-center text-sm font-semibold text-cyan-deep transition-colors hover:bg-cyan/10"
@@ -268,8 +250,7 @@ export default function Header() {
             >
               {t("sellCta")}
             </Link>
-          </div>
-        )}
+        </div>
       </div>
 
       {/* Row 2: browse strip, desktop only */}

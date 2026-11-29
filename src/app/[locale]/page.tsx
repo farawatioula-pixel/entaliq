@@ -5,11 +5,9 @@ import { guides } from "@/lib/guides";
 import { GuideCard } from "@/components/GuideCard";
 import PartnerLogos from "@/components/PartnerLogos";
 import LaunchCTA from "@/components/LaunchCTA";
-import SummitBanner from "@/components/SummitBanner";
 import HeroVideo from "@/components/HeroVideo";
 import HeroSearch from "@/components/HeroSearch";
-import { GhorSafiStrip } from "@/components/GhorSafiGallery";
-import { CategoryIcon, categoryOrder, categoryAccent } from "@/components/CategoryIcon";
+import { categoryOrder } from "@/components/CategoryIcon";
 import { chipStockPhotos, lookFor, pexels, photo, photoFocus } from "@/lib/photos";
 import type { ProfileCategory } from "@/lib/types";
 import { getListings } from "@/lib/marketplace";
@@ -73,7 +71,6 @@ export default async function Home({
         </div>
       </section>
 
-      {/* Summit closing ceremony registration */}
       {/* Two doors: sell (assistant) or buy (marketplace) */}
       <section className="border-b border-line bg-surface px-5 py-8 sm:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-4 sm:flex-row sm:items-center">
@@ -95,11 +92,6 @@ export default async function Home({
           </Link>
         </div>
       </section>
-
-      <SummitBanner />
-
-      {/* Ghor Al-Safi photos */}
-      <GhorSafiStrip locale={locale} />
 
       {/* Browse by category */}
       <section className="border-b border-line bg-paper py-16 sm:py-20">
@@ -228,6 +220,31 @@ export default async function Home({
                 <p className="text-sm leading-snug text-neutral-600">{stat.label[locale]}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Summit 2026 recap: a quiet pointer, the marketplace leads */}
+      <section className="border-b border-line bg-paper py-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-deep">{t("summitRecapEyebrow")}</p>
+            <p className="mt-2 font-display text-xl font-bold text-fg sm:text-2xl">{t("summitRecapHeading")}</p>
+            <p className="mt-1 max-w-2xl text-[15px] text-neutral-600">{t("summitRecapBody")}</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link
+              href="/summit"
+              className="inline-flex items-center rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-cyan-deep hover:text-cyan-deep"
+            >
+              {t("summitRecapCta")}
+            </Link>
+            <Link
+              href="/summit/news"
+              className="inline-flex items-center rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-cyan-deep hover:text-cyan-deep"
+            >
+              {t("summitNewsCta")}
+            </Link>
           </div>
         </div>
       </section>

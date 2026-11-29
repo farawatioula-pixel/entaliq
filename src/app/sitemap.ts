@@ -11,13 +11,13 @@ import { siteUrl } from "@/lib/summit";
  * claims every page changed at the moment of each fetch teaches Google to
  * ignore the field. Bump CONTENT_UPDATED when the summit copy changes.
  */
-const CONTENT_UPDATED = new Date("2026-11-19");
+const CONTENT_UPDATED = new Date("2026-11-29");
 
 const PAGES: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" }[] = [
   { path: "", priority: 1.0, changeFrequency: "daily" },
-  { path: "/register", priority: 1.0, changeFrequency: "daily" },
-  { path: "/summit", priority: 0.9, changeFrequency: "weekly" },
-  { path: "/marketplace", priority: 0.9, changeFrequency: "daily" },
+  { path: "/marketplace", priority: 1.0, changeFrequency: "daily" },
+  { path: "/summit", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/summit/news", priority: 0.7, changeFrequency: "weekly" },
   { path: "/tracks", priority: 0.8, changeFrequency: "weekly" },
   { path: "/trainers", priority: 0.8, changeFrequency: "weekly" },
   { path: "/partners", priority: 0.7, changeFrequency: "weekly" },

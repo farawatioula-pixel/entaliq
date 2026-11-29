@@ -19,7 +19,7 @@ export default function LaunchCTA() {
             <p className="mt-2 font-display text-2xl text-neutral-400">{t("subheading")}</p>
           </div>
           <Link
-            href="/partners#partner-with-us"
+            href="/start?door=sell"
             className="inline-flex shrink-0 items-center rounded-sm bg-red px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-red-dark"
           >
             {t("cta")}

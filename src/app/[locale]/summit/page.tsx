@@ -5,6 +5,7 @@ import { agenda, speakers } from "@/lib/summitProgramme";
 import { GhorSafiGallery } from "@/components/GhorSafiGallery";
 import type { Locale } from "@/lib/data";
 import { CEREMONY_REGISTRATION_OPEN } from "@/lib/summit";
+import { pressStories } from "@/lib/press";
 
 export async function generateMetadata() {
   const t = await getTranslations("summitPage");
@@ -13,7 +14,6 @@ export async function generateMetadata() {
 
 export default async function SummitPage() {
   const t = await getTranslations("summitPage");
-  const registerHref = "/register";
   const locale = (await getLocale()) as Locale;
 
   return (
@@ -98,13 +98,51 @@ export default async function SummitPage() {
           ))}
         </div>
 
-        <div className="mt-10">
+        <div className="mt-10 flex flex-wrap gap-3">
           <Link
-            href={registerHref}
+            href="/summit/news"
             className="inline-flex items-center rounded-sm bg-red px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-red-dark"
           >
-            {t("registerCta")}
+            {t("newsCta")}
           </Link>
+          <Link
+            href="/marketplace"
+            className="inline-flex items-center rounded-sm border border-ink px-7 py-3.5 text-[15px] font-semibold text-fg transition-colors hover:bg-ink hover:text-white"
+          >
+            {t("marketplaceCta")}
+          </Link>
+        </div>
+      </div>
+    </section>
+
+    {/* Press coverage teaser */}
+    <section className="border-b border-line bg-surface py-14 sm:py-16">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-deep">{t("pressEyebrow")}</p>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-fg sm:text-4xl">{t("pressTitle")}</h2>
+          </div>
+          <Link href="/summit/news" className="inline-flex items-center gap-1 text-[15px] font-semibold text-cyan-deep hover:underline">
+            {t("pressAll")}
+            <span aria-hidden className="inline-block rtl:-scale-x-100">→</span>
+          </Link>
+        </div>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {pressStories.map((story) => (
+            <Link
+              key={story.id}
+              href="/summit/news"
+              className="group flex flex-col rounded-2xl border border-line bg-paper p-6 shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-lg"
+            >
+              <p className="text-xs font-semibold uppercase tracking-widest text-red-dark">
+                {story.date[locale]} · {story.outlets.map((o) => o.name[locale]).join(" · ")}
+              </p>
+              <p dir="rtl" lang="ar" className="mt-3 font-arabic text-xl font-bold leading-snug text-fg group-hover:underline">
+                {story.headline}
+              </p>
+            </Link>
+          ))}
         </div>
       </div>
     </section>
@@ -177,10 +215,10 @@ export default async function SummitPage() {
         </div>
         <div className="mt-12">
           <Link
-            href={registerHref}
+            href="/summit/news"
             className="inline-flex items-center rounded-sm bg-red px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-red-dark"
           >
-            {t("registerCta")}
+            {t("newsCta")}
           </Link>
         </div>
       </div>
