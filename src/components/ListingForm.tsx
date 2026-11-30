@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { ListingImagesUpload } from "@/components/ListingImagesUpload";
 import { jodToUsd, usdToJod } from "@/lib/currency";
 import type { Category, Listing, ListingPackage, FaqItem, PackageTier } from "@/lib/marketplace-types";
+import { track } from "@/lib/analytics";
 
 const emptyPackage = (tier: PackageTier): Omit<ListingPackage, "id" | "listing_id"> => ({
   tier,
@@ -187,6 +188,7 @@ export default function ListingForm({
         return;
       }
       listingId = inserted.id;
+      track("publish_listing", { source: "form" });
     }
 
     // Replace packages: delete existing, insert current set.

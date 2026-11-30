@@ -6,6 +6,7 @@ import { useRouter } from "@/i18n/navigation";
 import { saveRegistration } from "@/lib/registration";
 import { captureSource, readSource } from "@/lib/source";
 import { useSearchParams } from "next/navigation";
+import { track } from "@/lib/analytics";
 
 type FormType = "ceremony" | "training";
 
@@ -72,6 +73,7 @@ export default function RegisterForm({
         }),
       });
       if (!res.ok) throw new Error("Request failed");
+      track("generate_lead", { form: type });
       const data = (await res.json().catch(() => ({}))) as {
         shareUrl?: string | null;
         shareToken?: string | null;

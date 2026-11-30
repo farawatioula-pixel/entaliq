@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { track } from "@/lib/analytics";
 
 const inputClass = (hasError: boolean) =>
   `w-full rounded-sm border bg-surface px-4 py-3 text-[15px] text-fg placeholder:text-neutral-500 focus:border-red ${
@@ -52,6 +53,7 @@ export default function TrainerForm() {
         body: JSON.stringify({ type: "trainer", locale, ...payload }),
       });
       if (!res.ok) throw new Error("Request failed");
+      track("generate_lead", { form: "trainer" });
       setStatus("success");
       form.reset();
     } catch {

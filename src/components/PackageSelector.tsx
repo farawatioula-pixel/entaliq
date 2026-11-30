@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import type { ListingPackage } from "@/lib/marketplace-types";
 import { formatPrice, type DisplayCurrency } from "@/lib/currency";
+import { track } from "@/lib/analytics";
 
 export function PackageSelector({
   packages,
@@ -43,6 +44,7 @@ export function PackageSelector({
         throw new Error(body.error ?? t("couldNotPlaceOrder"));
       }
       const { order } = await res.json();
+      track("place_order", { listing_id: listingId });
       router.push(`/orders/${order.id}/pay`);
     } catch (e) {
       setError(e instanceof Error ? e.message : t("somethingWentWrong"));
