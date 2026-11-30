@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { track } from "@/lib/analytics";
 
 function SignupForm() {
   const t = useTranslations("signupPage");
@@ -42,6 +43,8 @@ function SignupForm() {
       setError(signUpError.message);
       return;
     }
+
+    track("sign_up", { method: "email", source: "signup_page" });
 
     if (data.session) {
       router.push(next);

@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { AvatarUpload } from "@/components/AvatarUpload";
 import { ListingImagesUpload } from "@/components/ListingImagesUpload";
+import { track } from "@/lib/analytics";
 
 type Loc = "en" | "ar";
 type Turn = { role: "user" | "assistant"; text: string };
@@ -214,6 +215,7 @@ export default function ListingAssistant({
       setError(err.message);
       return;
     }
+    track("sign_up", { method: "email", source: "assistant" });
     if (data.session) {
       window.location.href = `/${locale}${RESUME_PATH}`;
     } else {
@@ -361,6 +363,7 @@ export default function ListingAssistant({
       if (kErr) throw kErr;
 
       setListingId(inserted.id);
+      track("publish_listing", { source: "assistant", category: draft.listing.category });
       setPhase("done");
     } catch (e) {
       setError(`${T.error[locale]} ${e instanceof Error ? e.message : ""}`.trim());

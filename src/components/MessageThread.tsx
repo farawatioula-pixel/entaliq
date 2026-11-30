@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { RequestImagesUpload } from "@/components/RequestImagesUpload";
 import { formatPrice, usdToJod } from "@/lib/currency";
 import type { BuyerRequest, Message, Offer } from "@/lib/marketplace-types";
+import { track } from "@/lib/analytics";
 
 const POLL_MS = 4000;
 
@@ -114,6 +115,7 @@ export function MessageThread({
     setSending(false);
     if (!error && data) {
       setMessages((prev) => [...prev, data as Message]);
+      track("send_message");
       setText("");
     }
   }

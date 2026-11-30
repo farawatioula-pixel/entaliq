@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
+import { track } from "@/lib/analytics";
 
 export default function PartnerForm() {
   const t = useTranslations("partnerForm");
@@ -34,6 +35,7 @@ export default function PartnerForm() {
         body: JSON.stringify({ type: "partner", ...payload }),
       });
       if (!res.ok) throw new Error("Request failed");
+      track("generate_lead", { form: "partner" });
       setStatus("success");
       form.reset();
     } catch {

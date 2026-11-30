@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { RequestImagesUpload } from "@/components/RequestImagesUpload";
+import { track } from "@/lib/analytics";
 
 const DELIVERY_OPTIONS = ["24h", "3d", "7d", "other"] as const;
 type DeliveryOption = (typeof DELIVERY_OPTIONS)[number];
@@ -74,6 +75,7 @@ export function ContactSellerButton({
       setError(createError?.message ?? t("couldNotStartConversation"));
       return null;
     }
+    track("contact_seller", { listing_id: listingId });
     return created.id as string;
   }
 
