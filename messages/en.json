@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Mountaliq | Hire trained freelancers in Jordan and the Arab region",
-    "description": "Mountaliq is a freelance marketplace for young Arab talent trained in design, marketing, content, e-commerce, programming and AI services. Hire them, or sell your own skills.",
-    "ogDescription": "Hire freelancers trained by Mountaliq, or sell your own digital skills."
+    "title": "Mountaliq | Learn digital skills and start selling: freelance marketplace in Jordan",
+    "description": "Mountaliq trains young people in design, marketing, content, e-commerce and AI services, then helps them sell. Free training guides, plus a marketplace to hire trained freelancers in Jordan.",
+    "ogDescription": "Learn a digital skill with Mountaliq, then sell it on our marketplace. Or hire freelancers we trained."
   },
   "nav": {
     "home": "Home",
@@ -108,7 +108,7 @@
     "summitNewsCta": "In the news"
   },
   "aboutPage": {
-    "metaTitle": "About, Mountaliq 2026",
+    "metaTitle": "About Mountaliq: we train, then help you sell | Mountaliq",
     "metaDescription": "Why Mountaliq exists: the digital economy skills gap it closes, and the model behind the Arab Summit for Digital Economy Skills.",
     "eyebrow": "About Mountaliq",
     "heroTitle": "A real opportunity. A real skill.",
@@ -143,7 +143,7 @@
     "applyForTraining": "Apply for training"
   },
   "tracksPage": {
-    "metaTitle": "Tracks, Mountaliq 2026",
+    "metaTitle": "Digital skills training tracks in Amman | Mountaliq",
     "metaDescription": "Seven digital income tracks across e-commerce, marketing, content, and tech, taught hands-on in Amman.",
     "eyebrow": "Seven tracks",
     "heroTitle": "Every path leads to income.",
@@ -188,7 +188,7 @@
     ]
   },
   "trainersPage": {
-    "metaTitle": "Trainers, Mountaliq 2026",
+    "metaTitle": "Trainers | Mountaliq",
     "metaDescription": "Meet the practitioners leading Mountaliq 2026's hands-on training tracks.",
     "eyebrow": "Who's leading the training",
     "heroTitle": "Trainers:",
@@ -224,7 +224,7 @@
     ]
   },
   "partnersPage": {
-    "metaTitle": "Partners, Mountaliq 2026",
+    "metaTitle": "Partners | Mountaliq",
     "metaDescription": "Partner with Mountaliq 2026, the Arab Summit for Digital Economy Skills. Sponsorship tiers and measurable impact.",
     "eyebrow": "Partners",
     "heroTitle": "Tie your name to the region's biggest digital economy skills gathering.",
@@ -380,7 +380,9 @@
         "label": "E-commerce",
         "desc": "Online stores and dropshipping"
       }
-    }
+    },
+    "metaTitle": "Trained freelancers in Jordan | Mountaliq",
+    "metaDescription": "Meet the freelancers who trained with Mountaliq and now sell their digital services. Contact them directly."
   },
   "directoryProfilePage": {
     "backToDirectory": "Back to directory",
@@ -697,7 +699,9 @@
     "sortTopRated": "Top Rated",
     "serviceCount": "{count, plural, one {# service} other {# services}}",
     "noServicesMatch": "No services match yet.",
-    "listFirstOne": "List the first one."
+    "listFirstOne": "List the first one.",
+    "metaTitle": "Hire freelancers in Jordan: design, marketing, video, AI | Mountaliq",
+    "metaDescription": "Mountaliq freelance marketplace: logo and brand design, digital marketing, video editing, websites and AI services from young people trained by Mountaliq. Prices in JOD."
   },
   "messagesPage": {
     "eyebrow": "Messages",
@@ -774,7 +778,9 @@
     "allTopics": "All topics",
     "empty": "No guides in this topic yet.",
     "backToGuides": "Back to guides",
-    "moreGuides": "More guides"
+    "moreGuides": "More guides",
+    "metaTitle": "Free guides to digital skills and freelancing | Mountaliq",
+    "metaDescription": "Free practical guides: start an online store in Jordan, affiliate marketing with no budget, build a website with no code, and land your first freelance clients."
   },
   "summitPage": {
     "eyebrow": "Mountaliq 2026 · Concluded",

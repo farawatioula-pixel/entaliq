@@ -6,6 +6,12 @@ import { categoryOrder } from "@/components/CategoryIcon";
 import type { Locale } from "@/lib/data";
 import type { ProfileCategory } from "@/lib/types";
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "guidesPage" });
+  return { title: t("metaTitle"), description: t("metaDescription") };
+}
+
 export const revalidate = 0;
 
 export default async function GuidesPage({

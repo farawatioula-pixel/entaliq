@@ -7,6 +7,23 @@ import { CategoryIcon, categoryAccent } from "@/components/CategoryIcon";
 import { guidePhotoByCategory, lookFor, photo, photoFocus } from "@/lib/photos";
 import type { Locale } from "@/lib/data";
 
+export function generateStaticParams() {
+  return guides.map((g) => ({ slug: g.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale: raw, slug } = await params;
+  const locale = (raw === "en" ? "en" : "ar") as Locale;
+  const guide = getGuide(slug);
+  if (!guide) return {};
+  const title = `${guide.title[locale]} | ${locale === "ar" ? "منطلق" : "Mountaliq"}`;
+  return {
+    title,
+    description: guide.excerpt[locale],
+    openGraph: { title, description: guide.excerpt[locale], type: "article" },
+  };
+}
+
 export const revalidate = 0;
 
 export default async function GuideDetailPage({
