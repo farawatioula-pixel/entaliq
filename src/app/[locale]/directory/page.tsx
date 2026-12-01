@@ -3,6 +3,12 @@ import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { Profile } from "@/lib/types";
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "directoryPage" });
+  return { title: t("metaTitle"), description: t("metaDescription") };
+}
+
 const categoryColor: Record<Profile["category"], string> = {
   "graphics-design": "text-violet-deep",
   "programming-tech": "text-cyan-deep",

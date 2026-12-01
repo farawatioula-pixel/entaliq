@@ -6,6 +6,18 @@ import PortfolioGallery from "@/components/PortfolioGallery";
 import ServicePackages from "@/components/ServicePackages";
 import type { Profile } from "@/lib/types";
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {
+  const { locale, id } = await params;
+  const supabase = await createClient();
+  const { data } = await supabase.from("profiles").select("name, headline, bio, location, avatar_url").eq("id", id).maybeSingle();
+  if (!data?.name) return {};
+  const brand = locale === "ar" ? "منطلق" : "Mountaliq";
+  const role = data.headline ? ` - ${data.headline}` : "";
+  const title = `${data.name}${role} | ${brand}`;
+  const description = String(data.bio ?? data.headline ?? "").replace(/\s+/g, " ").slice(0, 160) || undefined;
+  return { title, description, openGraph: { title, description, images: data.avatar_url ? [data.avatar_url] : undefined } };
+}
+
 const categoryColor: Record<Profile["category"], string> = {
   "graphics-design": "text-violet-deep",
   "programming-tech": "text-cyan-deep",

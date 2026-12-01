@@ -7,6 +7,20 @@ import { ListingCard } from "@/components/ListingCard";
 import { ContactSellerButton } from "@/components/ContactSellerButton";
 import { FavoriteButton } from "@/components/FavoriteButton";
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {
+  const { locale, id } = await params;
+  const result = await getListingById(id);
+  if (!result) return {};
+  const { listing } = result;
+  const seller = listing.seller as unknown as { name?: string; location?: string } | null;
+  const brand = locale === "ar" ? "منطلق" : "Mountaliq";
+  const by = seller?.name ? (locale === "ar" ? ` - ${seller.name}` : ` by ${seller.name}`) : "";
+  const title = `${listing.title}${by} | ${brand}`;
+  const description = String(listing.description ?? "").replace(/\s+/g, " ").slice(0, 160);
+  const image = Array.isArray(listing.images) && listing.images[0] ? [listing.images[0] as string] : undefined;
+  return { title, description, openGraph: { title, description, images: image } };
+}
+
 export const revalidate = 0;
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {

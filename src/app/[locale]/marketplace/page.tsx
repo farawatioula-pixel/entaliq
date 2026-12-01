@@ -5,6 +5,12 @@ import type { Category } from "@/lib/marketplace-types";
 import { ListingCard } from "@/components/ListingCard";
 import { Link } from "@/i18n/navigation";
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "marketplacePage" });
+  return { title: t("metaTitle"), description: t("metaDescription") };
+}
+
 export const revalidate = 0;
 
 export default async function MarketplacePage({
