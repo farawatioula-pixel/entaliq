@@ -409,7 +409,10 @@
     "loggingIn": "Logging in…",
     "noAccount": "Don't have an account?",
     "signUp": "Sign up",
-    "forgotPassword": "Forgot password?"
+    "forgotPassword": "Forgot password?",
+    "reasonOrder": "Sign in to finish your order. You'll come straight back to this service.",
+    "reasonContact": "Sign in to message the seller. You'll come straight back to this service.",
+    "reasonSignupCta": "New here? Create a free account"
   },
   "signupPage": {
     "checkEmail": "Check your email",

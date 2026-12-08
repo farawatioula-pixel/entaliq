@@ -2,6 +2,7 @@ import { Link } from "@/i18n/navigation";
 import type { ListingWithSeller } from "@/lib/marketplace";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { formatPrice, type DisplayCurrency } from "@/lib/currency";
+import { useLocale } from "next-intl";
 
 const categoryColor: Record<string, string> = {
   "graphics-design": "text-violet-deep",
@@ -27,7 +28,7 @@ const categoryBg: Record<string, string> = {
 
 export function ListingCard({
   listing,
-  currency = "USD",
+  currency = "JOD",
   fromLabel = "From",
   sellerFallbackLabel = "Seller",
   dayDeliveryLabel,
@@ -38,6 +39,7 @@ export function ListingCard({
   sellerFallbackLabel?: string;
   dayDeliveryLabel?: string;
 }) {
+  const locale = useLocale();
   const seller = listing.seller;
   const sellerCategory = seller?.category ?? "graphics-design";
   const cover = listing.images?.[0];
@@ -99,7 +101,7 @@ export function ListingCard({
             {dayDeliveryLabel ?? `${listing.delivery_days}d delivery`}
           </span>
           <p className="text-sm font-semibold text-fg">
-            {fromLabel} {formatPrice(listing.starting_price, currency)}
+            {fromLabel} {formatPrice(listing.starting_price, currency, locale)}
           </p>
         </div>
       </div>
