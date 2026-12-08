@@ -11,6 +11,7 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/marketplace";
+  const reason = searchParams.get("reason");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -46,6 +47,17 @@ function LoginForm() {
           {t("welcomeBack")}
         </p>
         <h1 className="mt-3 font-display text-3xl font-bold text-fg">{t("title")}</h1>
+        {(reason === "order" || reason === "contact") && (
+          <div className="mt-5 rounded-sm border border-cyan/40 bg-cyan/10 p-4 text-sm leading-relaxed text-fg">
+            <p>{reason === "order" ? t("reasonOrder") : t("reasonContact")}</p>
+            <Link
+              href={`/signup?next=${encodeURIComponent(next)}`}
+              className="mt-3 inline-block rounded-sm bg-red px-4 py-2 font-semibold text-white hover:opacity-90"
+            >
+              {t("reasonSignupCta")}
+            </Link>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
           <div>
@@ -94,7 +106,7 @@ function LoginForm() {
 
         <p className="mt-6 text-center text-sm text-neutral-600">
           {t("noAccount")}{" "}
-          <Link href="/signup" className="text-cyan-deep hover:underline">
+          <Link href={next !== "/marketplace" ? `/signup?next=${encodeURIComponent(next)}` : "/signup"} className="text-cyan-deep hover:underline">
             {t("signUp")}
           </Link>
         </p>

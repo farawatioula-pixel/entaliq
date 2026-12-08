@@ -15,10 +15,13 @@ export function usdToJod(usd: number): number {
 
 export type DisplayCurrency = "USD" | "JOD";
 
-// Format a JOD amount (as stored) for display in the given currency.
-export function formatPrice(jodAmount: number, currency: DisplayCurrency = "USD"): string {
+// Format a JOD amount (as stored) for display. Buyers pay in JOD via CliQ, so JOD is the
+// default everywhere; USD is only an optional reference.
+export function formatPrice(jodAmount: number, currency: DisplayCurrency = "JOD", locale: string = "en"): string {
   if (currency === "USD") {
     return `$${jodToUsd(jodAmount).toFixed(2)}`;
   }
-  return `JOD ${jodAmount.toFixed(2)}`;
+  const n = Number(jodAmount);
+  const amount = Number.isInteger(n) ? String(n) : n.toFixed(2);
+  return locale === "ar" ? `${amount} د.أ` : `JOD ${amount}`;
 }

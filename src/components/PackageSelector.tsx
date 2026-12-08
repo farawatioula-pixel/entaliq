@@ -2,22 +2,25 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import type { ListingPackage } from "@/lib/marketplace-types";
 import { formatPrice, type DisplayCurrency } from "@/lib/currency";
 import { track } from "@/lib/analytics";
+import { useLocale } from "next-intl";
 
 export function PackageSelector({
   packages,
   listingId,
-  currency = "USD",
+  currency = "JOD",
 }: {
   packages: ListingPackage[];
   listingId: string;
   currency?: DisplayCurrency;
 }) {
   const t = useTranslations("packageSelector");
+  const locale = useLocale();
   const router = useRouter();
+  const pathname = usePathname();
   const tierLabel: Record<ListingPackage["tier"], string> = {
     basic: t("tierBasic"),
     standard: t("tierStandard"),
@@ -39,6 +42,11 @@ export function PackageSelector({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ listing_id: listingId, package_id: current.id }),
       });
+      if (res.status === 401) {
+        // Not signed in: go to sign-in and come straight back to this service.
+        router.push(`/login?next=${encodeURIComponent(pathname)}&reason=order`);
+        return;
+      }
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error ?? t("couldNotPlaceOrder"));
@@ -79,7 +87,7 @@ export function PackageSelector({
             {current.name || tierLabel[current.tier]}
           </h3>
           <p className="font-display text-2xl font-bold text-red-dark">
-            {formatPrice(current.price, currency)}
+            {formatPrice(current.price, currency, locale)}
           </p>
         </div>
 

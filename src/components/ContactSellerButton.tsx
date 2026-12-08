@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { RequestImagesUpload } from "@/components/RequestImagesUpload";
 import { track } from "@/lib/analytics";
@@ -21,6 +21,7 @@ export function ContactSellerButton({
 }) {
   const t = useTranslations("contactSellerButton");
   const router = useRouter();
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -46,7 +47,7 @@ export function ContactSellerButton({
     } = await supabase.auth.getUser();
 
     if (!user) {
-      router.push("/login");
+      router.push(`/login?next=${encodeURIComponent(pathname)}&reason=contact`);
       return null;
     }
 

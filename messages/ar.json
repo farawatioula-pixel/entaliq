@@ -409,7 +409,10 @@
     "loggingIn": "جارٍ تسجيل الدخول…",
     "noAccount": "ليس لديك حساب؟",
     "signUp": "إنشاء حساب",
-    "forgotPassword": "نسيت كلمة المرور؟"
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "reasonOrder": "سجّل دخولك لإكمال طلبك. ستعود إلى الخدمة نفسها مباشرة بعد ذلك.",
+    "reasonContact": "سجّل دخولك للتواصل مع البائع. ستعود إلى الخدمة نفسها مباشرة بعد ذلك.",
+    "reasonSignupCta": "ليس لديك حساب؟ أنشئ حساباً مجانياً"
   },
   "signupPage": {
     "checkEmail": "تحقق من بريدك الإلكتروني",
@@ -645,8 +648,8 @@
     "tierBasic": "أساسي",
     "tierStandard": "قياسي",
     "tierPremium": "مميز",
-    "dayDelivery": "تسليم خلال {days} يوم",
-    "revision": "{count, plural, one {# تعديل} other {# تعديلات}}",
+    "dayDelivery": "تسليم خلال {days, plural, =1 {يوم واحد} =2 {يومين} few {# أيام} many {# يوماً} other {# يوم}}",
+    "revision": "{count, plural, =0 {بدون تعديلات} =1 {تعديل واحد} =2 {تعديلان} few {# تعديلات} other {# تعديلاً}}",
     "placingOrder": "جارٍ تنفيذ الطلب...",
     "continueCta": "متابعة",
     "couldNotPlaceOrder": "تعذّر تنفيذ الطلب",
@@ -683,7 +686,7 @@
   "listingCard": {
     "from": "ابتداءً من",
     "seller": "بائع",
-    "dayDelivery": "تسليم خلال {days} يوم"
+    "dayDelivery": "تسليم خلال {days, plural, =1 {يوم واحد} =2 {يومين} few {# أيام} many {# يوماً} other {# يوم}}"
   },
   "marketplacePage": {
     "eyebrow": "السوق",
@@ -718,7 +721,7 @@
     "writeMessage": "اكتب رسالة...",
     "send": "إرسال",
     "customOffer": "عرض مخصص",
-    "deliveryDays": "تسليم خلال {days} يوم",
+    "deliveryDays": "تسليم خلال {days, plural, =1 {يوم واحد} =2 {يومين} few {# أيام} many {# يوماً} other {# يوم}}",
     "acceptOffer": "قبول العرض",
     "declineOffer": "رفض",
     "waitingOnBuyer": "بانتظار رد المشتري.",
