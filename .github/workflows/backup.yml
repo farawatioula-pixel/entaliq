@@ -1,7 +1,7 @@
 name: Daily backup
 
 # Every night: database (accounts, profiles, services, messages, orders...) and
-# all uploaded photos. The backup is encrypted with BACKUP_PASSPHRASE before it
+# all uploaded photos (photos on Sundays only, to stay within the Free plan's 5 GB/month data allowance). The backup is encrypted with BACKUP_PASSPHRASE before it
 # is stored, because this repository is public. Kept for 90 days.
 #
 # Secrets needed (Settings > Secrets and variables > Actions):
@@ -47,11 +47,14 @@ jobs:
         with:
           node-version: 22
 
-      - name: Download stored files
+      - name: Download stored files (Sundays and manual runs only, to stay within the Free plan's data allowance)
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%u)" != "7" ]; then
+            echo "Weekday run: skipping photos (they are copied on Sundays)"; exit 0
+          fi
           npm install --no-save --no-package-lock @supabase/supabase-js@2
           node scripts/backup-storage.mjs
 
