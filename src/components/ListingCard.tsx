@@ -3,7 +3,6 @@ import type { ListingWithSeller } from "@/lib/marketplace";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { formatPrice, type DisplayCurrency } from "@/lib/currency";
 import { useLocale } from "next-intl";
-import { TrainedBadge } from "@/components/TrainedBadge";
 
 const categoryColor: Record<string, string> = {
   "graphics-design": "text-violet-deep",
@@ -84,9 +83,6 @@ export function ListingCard({
             )}
           </div>
           <p className="min-w-0 truncate text-xs font-semibold text-neutral-600">{seller?.name ?? sellerFallbackLabel}</p>
-          <span className="ms-auto">
-            <TrainedBadge />
-          </span>
         </div>
 
         <h3 className="font-display text-base font-bold leading-snug text-fg line-clamp-2">

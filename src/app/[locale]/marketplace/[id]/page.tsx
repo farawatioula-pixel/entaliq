@@ -6,7 +6,6 @@ import { PackageSelector } from "@/components/PackageSelector";
 import { ListingCard } from "@/components/ListingCard";
 import { ContactSellerButton } from "@/components/ContactSellerButton";
 import { FavoriteButton } from "@/components/FavoriteButton";
-import { TrainedBadge } from "@/components/TrainedBadge";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
@@ -79,10 +78,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                   )}
                 </div>
                 <div>
-                  <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-fg">
-                    {seller?.name}
-                    <TrainedBadge />
-                  </p>
+                  <p className="text-sm font-semibold text-fg">{seller?.name}</p>
                   {listing.review_count > 0 && (
                     <p className="text-xs text-neutral-600">
                       ★ {listing.rating.toFixed(1)} ({t("reviewsInline", { count: listing.review_count })})
