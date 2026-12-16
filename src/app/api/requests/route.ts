@@ -1,5 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { notifyNewMessage } from "@/lib/notify";
 
 export async function POST(req: NextRequest) {
   const supabase = await createClient();
@@ -57,6 +58,22 @@ export async function POST(req: NextRequest) {
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
+
+  const [{ data: me }, { data: l }] = await Promise.all([
+    supabase.from("profiles").select("name").eq("id", user.id).single(),
+    conversation.listing_id
+      ? supabase.from("listings").select("title").eq("id", conversation.listing_id).single()
+      : Promise.resolve({ data: null }),
+  ]);
+  after(async () => {
+    await notifyNewMessage({
+      recipientId: conversation.seller_id,
+      senderName: me?.name || "مشترٍ",
+      listingTitle: (l as { title?: string } | null)?.title ?? null,
+      conversationId: conversation_id,
+      preview: `طلب عرض سعر / Quote request: ${description.trim()}`,
+    });
+  });
 
   return NextResponse.json({ request });
 }

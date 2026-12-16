@@ -1,5 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { notifyNewOrder } from "@/lib/notify";
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -96,6 +97,17 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       }
     }
   }
+
+  const { data: buyer } = await supabase.from("profiles").select("name").eq("id", offer.buyer_id).single();
+  after(() =>
+    notifyNewOrder({
+      sellerId: offer.seller_id,
+      buyerName: buyer?.name || "مشترٍ",
+      listingTitle: offer.title ?? "",
+      orderId: order.id,
+      amount: `${totalAmount} JOD`,
+    })
+  );
 
   return NextResponse.json({ order });
 }
