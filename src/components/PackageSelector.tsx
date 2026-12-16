@@ -120,6 +120,13 @@ export function PackageSelector({
           {submitting ? t("placingOrder") : t("continueCta")}
         </button>
 
+        <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-neutral-600">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" className="mt-0.5 shrink-0 text-cyan-deep">
+            <path fill="currentColor" d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4zm0 6a3 3 0 0 1 3 3v1h1v6H8v-6h1v-1a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v1h2v-1a1 1 0 0 0-1-1z" />
+          </svg>
+          <span>{t("moneyHeld")}</span>
+        </p>
+
         {error && <p className="mt-2 text-xs text-red-dark">{error}</p>}
       </div>
     </div>

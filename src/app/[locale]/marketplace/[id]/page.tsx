@@ -9,6 +9,7 @@ import { FavoriteButton } from "@/components/FavoriteButton";
 import { translateListing, translateTitles } from "@/lib/translate";
 import Image from "next/image";
 import { isOptimizable } from "@/lib/images";
+import { getSellerResponseHours, responseLabel } from "@/lib/response-time";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
@@ -55,6 +56,7 @@ export default async function ListingPage({ params }: { params: Promise<{ locale
     ),
     translateTitles(result.related.map((l) => l.title), loc),
   ]);
+  const replyHours = result.listing.seller_id ? await getSellerResponseHours(result.listing.seller_id) : null;
   const listing = { ...result.listing, title: tr.title, description: tr.description, faq: tr.faq };
   const packages = result.packages.map((p, i) => ({
     ...p,
@@ -112,6 +114,9 @@ export default async function ListingPage({ params }: { params: Promise<{ locale
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-fg">{seller?.name}</p>
+                  {replyHours !== null && (
+                    <p className="text-xs text-neutral-600">{responseLabel(replyHours, loc)}</p>
+                  )}
                   {listing.review_count > 0 && (
                     <p className="text-xs text-neutral-600">
                       ★ {listing.rating.toFixed(1)} ({t("reviewsInline", { count: listing.review_count })})
