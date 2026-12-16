@@ -42,6 +42,8 @@ export function OrderStatusActions({
       setError(updateError.message);
       return;
     }
+    // Right after the buyer accepts the work, ask for a review while it's fresh.
+    if (newStatus === "completed" && isBuyer && !hasReview) setShowReview(true);
     fetch("/api/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event: "order_status", id: orderId }) }).catch(() => {});
     router.refresh();
   }
@@ -131,13 +133,17 @@ export function OrderStatusActions({
       )}
 
       {isBuyer && status === "completed" && !hasReview && !showReview && (
-        <button
-          type="button"
-          onClick={() => setShowReview(true)}
-          className="rounded-sm bg-red px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-dark"
-        >
-          {t("leaveReview")}
-        </button>
+        <div className="mt-4 rounded-sm border border-cyan/40 bg-cyan/10 p-5">
+          <p className="text-sm font-semibold text-fg">{t("reviewPromptTitle")}</p>
+          <p className="mt-1 text-sm text-neutral-600">{t("reviewPromptBody")}</p>
+          <button
+            type="button"
+            onClick={() => setShowReview(true)}
+            className="mt-3 rounded-sm bg-red px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-dark"
+          >
+            {t("leaveReview")}
+          </button>
+        </div>
       )}
 
       {showReview && (
