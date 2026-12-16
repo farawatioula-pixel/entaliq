@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import PortfolioGallery from "@/components/PortfolioGallery";
 import ServicePackages from "@/components/ServicePackages";
 import type { Profile } from "@/lib/types";
+import { TrainedBadge } from "@/components/TrainedBadge";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
@@ -98,6 +99,9 @@ export default async function DirectoryProfilePage({
               {categoryLabels[p.category]}
             </p>
             <h1 className="mt-2 font-display text-3xl font-bold text-fg sm:text-4xl">{p.name}</h1>
+            <div className="mt-2">
+              <TrainedBadge size="md" />
+            </div>
             {p.headline && <p className="mt-2 text-lg text-neutral-600">{p.headline}</p>}
             {p.location && <p className="mt-1 text-sm text-neutral-600">{p.location}</p>}
           </div>
