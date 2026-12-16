@@ -520,7 +520,9 @@
     "comment": "تعليق",
     "submitting": "جارٍ الإرسال...",
     "submitReview": "إرسال التقييم",
-    "orderNotFound": "الطلب غير موجود."
+    "orderNotFound": "الطلب غير موجود.",
+    "reviewPromptTitle": "كيف كانت تجربتك؟",
+    "reviewPromptBody": "تقييمك يأخذ دقيقة ويساعد المشترين الآخرين على الاختيار، ويساعد البائع على بناء سمعته."
   },
   "listingForm": {
     "titleLabel": "العنوان",

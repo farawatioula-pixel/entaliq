@@ -520,7 +520,9 @@
     "comment": "Comment",
     "submitting": "Submitting...",
     "submitReview": "Submit review",
-    "orderNotFound": "Order not found."
+    "orderNotFound": "Order not found.",
+    "reviewPromptTitle": "How did it go?",
+    "reviewPromptBody": "A rating takes a minute. It helps other buyers choose and helps the seller build a reputation."
   },
   "listingForm": {
     "titleLabel": "Title",
