@@ -13,6 +13,7 @@ import Footer from "@/components/Footer";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import SourceCapture from "@/components/SourceCapture";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
+import { SOCIAL_LINKS } from "@/lib/social";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
@@ -111,6 +112,7 @@ export default async function LocaleLayout({
                 addressLocality: "Amman",
                 addressCountry: "JO",
               },
+              sameAs: SOCIAL_LINKS.map((l) => l.url),
               parentOrganization: {
                 "@type": "Organization",
                 name: "Mixed Sources Impact Strategy & Communications",
