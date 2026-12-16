@@ -657,7 +657,8 @@
     "placingOrder": "Placing order...",
     "continueCta": "Continue",
     "couldNotPlaceOrder": "Could not place order",
-    "somethingWentWrong": "Something went wrong"
+    "somethingWentWrong": "Something went wrong",
+    "moneyHeld": "You pay Mountaliq, and we hold the money until you receive and accept the work."
   },
   "contactSellerButton": {
     "cannotMessageSelf": "You cannot message yourself.",

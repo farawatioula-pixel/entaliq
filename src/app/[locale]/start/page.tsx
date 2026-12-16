@@ -3,7 +3,12 @@ import { getCategories } from "@/lib/marketplace";
 import { getOAuthProviders } from "@/lib/oauth";
 import StartDoors from "@/components/StartDoors";
 
-export const metadata = { title: "ابدأ مع منطلق | Start with Mountaliq" };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return locale === "en"
+    ? { title: "Start with Mountaliq: sell your skills or hire a freelancer", description: "Sell your digital skills with help from Mountaliq's assistant, or find a trained freelancer in Jordan." }
+    : { title: "ابدأ مع منطلق: بِع مهاراتك أو وظّف مستقلاً", description: "اعرض مهاراتك الرقمية للبيع بمساعدة مساعد منطلق، أو ابحث عن مستقل مدرَّب في الأردن." };
+}
 
 export default async function StartPage({
   params,

@@ -9,7 +9,9 @@ import { pressStories } from "@/lib/press";
 
 export async function generateMetadata() {
   const t = await getTranslations("summitPage");
-  return { title: `${t("eyebrow")} — ${t("title")}`, description: t("body") };
+  const body = t("body");
+  const description = body.length > 155 ? `${body.slice(0, body.lastIndexOf(" ", 152))}…` : body;
+  return { title: `${t("eyebrow")} | ${t("title")}`, description };
 }
 
 export default async function SummitPage() {

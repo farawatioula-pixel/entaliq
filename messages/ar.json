@@ -657,7 +657,8 @@
     "placingOrder": "جارٍ تنفيذ الطلب...",
     "continueCta": "متابعة",
     "couldNotPlaceOrder": "تعذّر تنفيذ الطلب",
-    "somethingWentWrong": "حدث خطأ ما"
+    "somethingWentWrong": "حدث خطأ ما",
+    "moneyHeld": "تدفع لمنطلق، ونحتفظ بالمبلغ حتى تستلم العمل وتوافق عليه."
   },
   "contactSellerButton": {
     "cannotMessageSelf": "لا يمكنك مراسلة نفسك.",
