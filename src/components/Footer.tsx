@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Logo from "./Logo";
+import { SocialLinks } from "@/components/SocialLinks";
 
 export default function Footer() {
   const t = useTranslations("footer");
@@ -17,6 +18,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed">{t("tagline")}</p>
+            <p className="mt-5 text-xs font-semibold text-white">{t("followUs")}</p>
+            <SocialLinks className="mt-2" />
           </div>
 
           <div>
