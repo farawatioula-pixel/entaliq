@@ -24,6 +24,14 @@ export type ListingFilters = {
   sort?: "newest" | "price_low" | "price_high" | "rating";
 };
 
+// Only show complete services publicly: at least one photo and a named seller.
+// Incomplete ones stay reachable by direct link and reappear once fixed.
+export function isPresentable(l: ListingWithSeller): boolean {
+  const hasPhoto = Array.isArray(l.images) && l.images.length > 0;
+  const hasSeller = Boolean(l.seller?.name && l.seller.name.trim());
+  return hasPhoto && hasSeller;
+}
+
 export async function getListings(filters: ListingFilters = {}) {
   const supabase = await createClient();
 
@@ -80,7 +88,7 @@ export async function getListings(filters: ListingFilters = {}) {
   }
 
   const { data } = await query;
-  const rows = (data ?? []) as unknown as ListingWithSeller[];
+  const rows = ((data ?? []) as unknown as ListingWithSeller[]).filter(isPresentable);
   // With a search and no explicit sort, show the most relevant matches first.
   if (searchCtx && (!filters.sort || filters.sort === "newest")) {
     const { terms, catIds } = searchCtx;
@@ -134,7 +142,7 @@ export async function getListingById(id: string) {
     listing: listing as unknown as ListingWithSeller,
     packages: (packages ?? []) as ListingPackage[],
     reviews: reviews ?? [],
-    related: (related ?? []) as unknown as ListingWithSeller[],
+    related: ((related ?? []) as unknown as ListingWithSeller[]).filter(isPresentable),
   };
 }
 

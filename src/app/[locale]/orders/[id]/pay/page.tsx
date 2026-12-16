@@ -9,7 +9,7 @@ import { PaymentAmountSummary } from "@/components/PaymentAmountSummary";
 export const revalidate = 0;
 
 // Mountaliq receives CliQ transfers on this alias (Bank al Etihad).
-const CLIQ_ALIAS = "MIXEDD";
+const CLIQ_ALIAS = "Mountaliq";
 const CLIQ_BANK = "Bank al Etihad / بنك الاتحاد";
 
 export default async function PayOrderPage({
