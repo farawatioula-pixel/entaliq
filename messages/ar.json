@@ -605,7 +605,8 @@
     "noReviews": "لا توجد تقييمات بعد.",
     "buyerFallback": "مشترٍ",
     "relatedServices": "خدمات ذات صلة",
-    "reviewsInline": "{count, plural, one {# تقييم} other {# تقييمات}}"
+    "reviewsInline": "{count, plural, one {# تقييم} other {# تقييمات}}",
+    "autoTranslated": "ترجمة آلية لنص البائع"
   },
   "dashboardPage": {
     "eyebrow": "لوحة التحكم",

@@ -4,6 +4,7 @@ import { getCategories, getListings, type ListingFilters } from "@/lib/marketpla
 import type { Category } from "@/lib/marketplace-types";
 import { ListingCard } from "@/components/ListingCard";
 import { Link } from "@/i18n/navigation";
+import { translateTitles } from "@/lib/translate";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -41,12 +42,14 @@ export default async function MarketplacePage({
   const activeTop = topLevel.find((c) => c.slug === category);
   const subcategories = activeTop ? categories.filter((c) => c.parent_id === activeTop.id) : [];
 
-  const listings = await getListings({
+  const rawListings = await getListings({
     categorySlug: category,
     subcategorySlug: subcategory,
     search: q,
     sort: (sort as ListingFilters["sort"]) ?? "newest",
   });
+  const titleMap = await translateTitles(rawListings.map((l) => l.title), locale === "en" ? "en" : "ar");
+  const listings = rawListings.map((l) => ({ ...l, title: titleMap.get(l.title) ?? l.title }));
 
   return (
     <main className="bg-paper">
