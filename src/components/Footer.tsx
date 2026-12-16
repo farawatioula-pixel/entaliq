@@ -18,7 +18,9 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed">{t("tagline")}</p>
-            <p className="mt-5 text-xs font-semibold text-white">{t("followUs")}</p>
+            <p className="mt-5 text-xs font-semibold text-white">
+              {t("followUs")} <span dir="ltr">@mountaliq</span>
+            </p>
             <SocialLinks className="mt-2" />
           </div>
 
