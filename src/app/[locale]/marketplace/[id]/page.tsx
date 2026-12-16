@@ -6,6 +6,7 @@ import { PackageSelector } from "@/components/PackageSelector";
 import { ListingCard } from "@/components/ListingCard";
 import { ContactSellerButton } from "@/components/ContactSellerButton";
 import { FavoriteButton } from "@/components/FavoriteButton";
+import { translateListing, translateTitles } from "@/lib/translate";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
@@ -15,7 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const seller = listing.seller as unknown as { name?: string; location?: string } | null;
   const brand = locale === "ar" ? "منطلق" : "Mountaliq";
   const by = seller?.name ? (locale === "ar" ? ` - ${seller.name}` : ` by ${seller.name}`) : "";
-  const title = `${listing.title}${by} | ${brand}`;
+  const tTitle = (await translateTitles([listing.title], locale === "en" ? "en" : "ar")).get(listing.title) ?? listing.title;
+  const title = `${tTitle}${by} | ${brand}`;
   const description = String(listing.description ?? "").replace(/\s+/g, " ").slice(0, 160);
   const image = Array.isArray(listing.images) && listing.images[0] ? [listing.images[0] as string] : undefined;
   return { title, description, openGraph: { title, description, images: image } };
@@ -23,8 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export const revalidate = 0;
 
-export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+export default async function ListingPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
+  const { locale, id } = await params;
   const result = await getListingById(id);
 
   if (!result) notFound();
@@ -32,7 +34,33 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
   const t = await getTranslations("marketplaceListingPage");
   const tCard = await getTranslations("listingCard");
 
-  const { listing, packages, reviews, related } = result;
+  const { reviews } = result;
+  const loc = locale === "en" ? "en" : "ar";
+  const [tr, relatedTitles] = await Promise.all([
+    translateListing(
+      {
+        title: result.listing.title,
+        description: result.listing.description,
+        faq: result.listing.faq ?? [],
+        packages: result.packages.map((p) => ({
+          id: p.id,
+          name: p.name,
+          description: p.description,
+          features: p.features ?? [],
+        })),
+      },
+      loc
+    ),
+    translateTitles(result.related.map((l) => l.title), loc),
+  ]);
+  const listing = { ...result.listing, title: tr.title, description: tr.description, faq: tr.faq };
+  const packages = result.packages.map((p, i) => ({
+    ...p,
+    name: tr.packages[i]?.name ?? p.name,
+    description: tr.packages[i]?.description ?? p.description,
+    features: tr.packages[i]?.features ?? p.features,
+  }));
+  const related = result.related.map((l) => ({ ...l, title: relatedTitles.get(l.title) ?? l.title }));
   const seller = listing.seller as unknown as {
     id: string;
     name: string;
@@ -58,9 +86,12 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
               <span className="text-fg">{listing.title}</span>
             </nav>
 
-            <h1 className="mt-3 font-display text-2xl font-bold text-fg sm:text-3xl">
+            <h1 dir="auto" className="mt-3 font-display text-2xl font-bold text-fg sm:text-3xl">
               {listing.title}
             </h1>
+            {tr.translated && (
+              <p className="mt-1 text-xs text-neutral-500">{t("autoTranslated")}</p>
+            )}
 
             <div className="mt-4 flex items-center justify-between">
               <Link
@@ -98,7 +129,7 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
 
             <div className="mt-8">
               <h2 className="font-display text-lg font-bold text-fg">{t("aboutThisService")}</h2>
-              <p className="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-neutral-700">
+              <p dir="auto" className="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-neutral-700">
                 {listing.description}
               </p>
             </div>
@@ -109,8 +140,8 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
                 <div className="mt-3 divide-y divide-line rounded-sm border border-line bg-surface">
                   {listing.faq.map((item, i) => (
                     <div key={i} className="px-5 py-4">
-                      <p className="text-sm font-semibold text-fg">{item.question}</p>
-                      <p className="mt-1 text-sm text-neutral-600">{item.answer}</p>
+                      <p dir="auto" className="text-sm font-semibold text-fg">{item.question}</p>
+                      <p dir="auto" className="mt-1 text-sm text-neutral-600">{item.answer}</p>
                     </div>
                   ))}
                 </div>

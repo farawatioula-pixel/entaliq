@@ -85,7 +85,7 @@ export function ListingCard({
           <p className="min-w-0 truncate text-xs font-semibold text-neutral-600">{seller?.name ?? sellerFallbackLabel}</p>
         </div>
 
-        <h3 className="font-display text-base font-bold leading-snug text-fg line-clamp-2">
+        <h3 dir="auto" className="font-display text-base font-bold leading-snug text-fg line-clamp-2">
           {listing.title}
         </h3>
 

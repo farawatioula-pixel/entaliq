@@ -92,7 +92,7 @@ export function PackageSelector({
         </div>
 
         {current.description && (
-          <p className="mt-3 text-sm leading-relaxed text-neutral-600">{current.description}</p>
+          <p dir="auto" className="mt-3 text-sm leading-relaxed text-neutral-600">{current.description}</p>
         )}
 
         <div className="mt-4 flex gap-4 text-xs text-neutral-600">

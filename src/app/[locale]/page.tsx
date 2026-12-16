@@ -12,6 +12,7 @@ import { chipStockPhotos, lookFor, pexels, photo, photoFocus } from "@/lib/photo
 import type { ProfileCategory } from "@/lib/types";
 import { getListings } from "@/lib/marketplace";
 import { ListingCard } from "@/components/ListingCard";
+import { translateTitles } from "@/lib/translate";
 
 export const revalidate = 0;
 
@@ -34,7 +35,9 @@ export default async function Home({
   const tCat = await getTranslations("categories");
   const tCard = await getTranslations("listingCard");
 
-  const listings = (await getListings({ sort: "newest" })).slice(0, 6);
+  const rawListings = (await getListings({ sort: "newest" })).slice(0, 6);
+  const titleMap = await translateTitles(rawListings.map((l) => l.title), locale === "en" ? "en" : "ar");
+  const listings = rawListings.map((l) => ({ ...l, title: titleMap.get(l.title) ?? l.title }));
   const featuredGuides = guides.slice(0, 3);
 
   return (

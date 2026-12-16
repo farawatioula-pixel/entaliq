@@ -605,7 +605,8 @@
     "noReviews": "No reviews yet.",
     "buyerFallback": "Buyer",
     "relatedServices": "Related services",
-    "reviewsInline": "{count, plural, one {# review} other {# reviews}}"
+    "reviewsInline": "{count, plural, one {# review} other {# reviews}}",
+    "autoTranslated": "Automatically translated from the seller's text"
   },
   "dashboardPage": {
     "eyebrow": "Dashboard",
