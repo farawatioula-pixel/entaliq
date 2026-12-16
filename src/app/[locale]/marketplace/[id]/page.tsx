@@ -7,6 +7,8 @@ import { ListingCard } from "@/components/ListingCard";
 import { ContactSellerButton } from "@/components/ContactSellerButton";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { translateListing, translateTitles } from "@/lib/translate";
+import Image from "next/image";
+import { isOptimizable } from "@/lib/images";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
@@ -121,9 +123,16 @@ export default async function ListingPage({ params }: { params: Promise<{ locale
             </div>
 
             {listing.images.length > 0 && (
-              <div className="mt-6 aspect-video w-full overflow-hidden rounded-sm border border-line bg-surface">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={listing.images[0]} alt={listing.title} className="h-full w-full object-cover" />
+              <div className="relative mt-6 aspect-video w-full overflow-hidden rounded-sm border border-line bg-surface">
+                <Image
+                  src={listing.images[0]}
+                  alt={listing.title}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 720px, 100vw"
+                  className="object-cover"
+                  unoptimized={!isOptimizable(listing.images[0])}
+                />
               </div>
             )}
 
