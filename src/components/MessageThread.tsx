@@ -116,6 +116,7 @@ export function MessageThread({
     if (!error && data) {
       setMessages((prev) => [...prev, data as Message]);
       track("send_message");
+      fetch("/api/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event: "message", id: (data as Message).id }) }).catch(() => {});
       setText("");
     }
   }

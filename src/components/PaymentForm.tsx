@@ -83,6 +83,7 @@ export function PaymentForm({ orderId }: { orderId: string }) {
       return;
     }
 
+    fetch("/api/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event: "payment_submitted", id: orderId }) }).catch(() => {});
     router.push(`/orders/${orderId}`);
     router.refresh();
   }

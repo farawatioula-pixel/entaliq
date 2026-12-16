@@ -1,5 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { notifyNewOrder } from "@/lib/notify";
 
 export async function POST(req: NextRequest) {
   const supabase = await createClient();
@@ -82,6 +83,20 @@ export async function POST(req: NextRequest) {
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
+
+  const [{ data: l }, { data: buyer }] = await Promise.all([
+    supabase.from("listings").select("title").eq("id", listing_id).single(),
+    supabase.from("profiles").select("name").eq("id", user.id).single(),
+  ]);
+  after(async () => {
+    await notifyNewOrder({
+      sellerId: listing.seller_id,
+      buyerName: buyer?.name || "مشترٍ",
+      listingTitle: l?.title ?? "",
+      orderId: order.id,
+      amount: `${totalAmount} JOD`,
+    });
+  });
 
   return NextResponse.json({ order });
 }
