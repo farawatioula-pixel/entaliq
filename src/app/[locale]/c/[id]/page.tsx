@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { siteUrl } from "@/lib/summit";
+import { blobBaseUrl } from "@/lib/blob";
 
 type Props = {
   params: Promise<{ locale: string; id: string }>;
@@ -9,6 +10,8 @@ type Props = {
 };
 
 function cardImage(id: string) {
+  const blob = blobBaseUrl();
+  if (blob) return `${blob}/attendee-cards/${encodeURIComponent(id)}.png`;
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
   return `${base}/storage/v1/object/public/attendee-cards/${encodeURIComponent(id)}.png`;
 }
