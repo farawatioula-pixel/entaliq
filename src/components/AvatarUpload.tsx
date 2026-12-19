@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { createClient } from "@/lib/supabase/client";
+import { uploadPhoto } from "@/lib/upload-photo";
 
 export function AvatarUpload({
   userId,
@@ -34,29 +34,11 @@ export function AvatarUpload({
     setUploading(true);
     setError(null);
 
-    const supabase = createClient();
-    const extension = file.name.split(".").pop() || "jpg";
-    // A fixed filename per user means re-uploading replaces the old photo
-    // instead of piling up unused files in storage.
-    const path = `${userId}/photo.${extension}`;
-
-    const { error: uploadError } = await supabase.storage
-      .from("avatars")
-      .upload(path, file, { upsert: true, cacheControl: "3600" });
-
-    if (uploadError) {
-      setError(uploadError.message);
-      setUploading(false);
-      return;
+    try {
+      onChange(await uploadPhoto("avatars", userId, file));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
     }
-
-    const {
-      data: { publicUrl },
-    } = supabase.storage.from("avatars").getPublicUrl(path);
-
-    // Cache-bust so the new photo shows immediately instead of a stale
-    // cached version at the same URL.
-    onChange(`${publicUrl}?t=${Date.now()}`);
     setUploading(false);
   }
 

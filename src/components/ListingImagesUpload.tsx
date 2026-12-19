@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { createClient } from "@/lib/supabase/client";
+import { uploadPhoto } from "@/lib/upload-photo";
 
 export function ListingImagesUpload({
   sellerId,
@@ -35,23 +35,14 @@ export function ListingImagesUpload({
       }
 
       setUploading(true);
-      const supabase = createClient();
-      const extension = file.name.split(".").pop() || "jpg";
-      const path = `${sellerId}/${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
-
-      const { error: uploadError } = await supabase.storage
-        .from("listing-images")
-        .upload(path, file, { cacheControl: "3600" });
-
-      if (uploadError) {
-        setError(uploadError.message);
+      let publicUrl: string;
+      try {
+        publicUrl = await uploadPhoto("listing-images", sellerId, file);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err));
         setUploading(false);
         continue;
       }
-
-      const {
-        data: { publicUrl },
-      } = supabase.storage.from("listing-images").getPublicUrl(path);
 
       onChange([...images.filter(Boolean), publicUrl]);
     }
