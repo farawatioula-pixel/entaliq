@@ -992,5 +992,11 @@
     "backToSummit": "Back to the summit",
     "marketplaceCta": "Hire the trainees",
     "headlineLang": "Headline in Arabic, as published"
+  },
+  "authMeta": {
+    "login": "Log in | Mountaliq",
+    "signup": "Create your account | Mountaliq",
+    "forgotPassword": "Forgot password | Mountaliq",
+    "resetPassword": "Choose a new password | Mountaliq"
   }
 }

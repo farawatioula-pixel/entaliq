@@ -21,7 +21,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const by = seller?.name ? (locale === "ar" ? ` - ${seller.name}` : ` by ${seller.name}`) : "";
   const tTitle = (await translateTitles([listing.title], locale === "en" ? "en" : "ar")).get(listing.title) ?? listing.title;
   const title = `${tTitle}${by} | ${brand}`;
-  const description = String(listing.description ?? "").replace(/\s+/g, " ").slice(0, 160);
+  // Translate the description too, so an Arabic page doesn't carry an English
+  // snippet in Google (and the other way round). The translation is cached by
+  // its text, so this costs one call per service, not one per visit.
+  const tDesc = (
+    await translateListing(
+      { title: listing.title, description: String(listing.description ?? ""), faq: [], packages: [] },
+      locale === "en" ? "en" : "ar"
+    )
+  ).description;
+  const description = tDesc.replace(/\s+/g, " ").slice(0, 160);
   const image = Array.isArray(listing.images) && listing.images[0] ? [listing.images[0] as string] : undefined;
   return { title, description, openGraph: { title, description, images: image } };
 }

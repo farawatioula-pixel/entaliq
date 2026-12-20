@@ -992,5 +992,11 @@
     "backToSummit": "العودة إلى القمة",
     "marketplaceCta": "وظّف المتدربين",
     "headlineLang": ""
+  },
+  "authMeta": {
+    "login": "تسجيل الدخول | منطلق",
+    "signup": "إنشاء حساب في منطلق | منطلق",
+    "forgotPassword": "نسيت كلمة المرور | منطلق",
+    "resetPassword": "اختر كلمة مرور جديدة | منطلق"
   }
 }
