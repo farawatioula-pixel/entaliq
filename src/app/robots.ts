@@ -25,10 +25,10 @@ export default function robots(): MetadataRoute.Robots {
           "/*/messages/",
           "/*/profile",
           "/*/favorites",
-          "/*/login",
-          "/*/signup",
-          "/*/forgot-password",
-          "/*/reset-password",
+          // login, signup, forgot-password and reset-password are not blocked
+          // here on purpose: each one carries a noindex tag (see its
+          // layout.tsx), and Google can only see that tag if it may crawl the
+          // page. Blocking them here kept old copies stuck in search results.
           // Personal attendee share cards, one per registration.
           "/*/c/",
           "/*/summit/card",

@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import PortfolioGallery from "@/components/PortfolioGallery";
 import ServicePackages from "@/components/ServicePackages";
 import type { Profile } from "@/lib/types";
+import { translateListing } from "@/lib/translate";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
@@ -12,9 +13,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { data } = await supabase.from("profiles").select("name, headline, bio, location, avatar_url").eq("id", id).maybeSingle();
   if (!data?.name) return {};
   const brand = locale === "ar" ? "منطلق" : "Mountaliq";
-  const role = data.headline ? ` - ${data.headline}` : "";
+  // Most sellers write their headline and bio in English. Translate them so the
+  // Arabic profile page shows Arabic in Google (cached by text, one call each).
+  const tr = await translateListing(
+    { title: String(data.headline ?? ""), description: String(data.bio ?? ""), faq: [], packages: [] },
+    locale === "en" ? "en" : "ar"
+  );
+  const headline = data.headline ? tr.title : "";
+  const role = headline ? ` - ${headline}` : "";
   const title = `${data.name}${role} | ${brand}`;
-  const description = String(data.bio ?? data.headline ?? "").replace(/\s+/g, " ").slice(0, 160) || undefined;
+  const description = String((data.bio ? tr.description : "") || headline).replace(/\s+/g, " ").slice(0, 160) || undefined;
   return { title, description, openGraph: { title, description, images: data.avatar_url ? [data.avatar_url] : undefined } };
 }
 

@@ -120,6 +120,22 @@ export default async function LocaleLayout({
             }),
           }}
         />
+        <script
+          type="application/ld+json"
+          // Site name for Google's results. Google takes the name it shows
+          // above each result from WebSite data, not from Organization data,
+          // so without this it falls back to the domain (mountaliq.com).
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "منطلق",
+              alternateName: ["Mountaliq", "MountaliQ", "Muntaliq"],
+              url: `${siteUrl().replace(/\/$/, "")}/`,
+              inLanguage: ["ar", "en"],
+            }),
+          }}
+        />
         <NextIntlClientProvider>
           <ServiceWorkerRegister />
           <AssistantLauncher />
