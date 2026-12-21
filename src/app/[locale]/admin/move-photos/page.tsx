@@ -12,12 +12,23 @@ export default function MovePhotosPage() {
   async function run() {
     setBusy(true);
     setLog([]);
-    for (let round = 1; round <= 20; round++) {
-      const res = await fetch("/api/admin/move-photos", { method: "POST" });
-      const data = (await res.json().catch(() => ({ error: `HTTP ${res.status}` }))) as Step;
-      if (!res.ok || data.error) {
-        setLog((l) => [...l, `Error: ${data.error ?? res.status}`]);
-        break;
+    let errors = 0;
+    for (let round = 1; round <= 60; round++) {
+      const res = await fetch("/api/admin/move-photos", { method: "POST" }).catch(() => null);
+      const data = (res ? await res.json().catch(() => ({ error: `HTTP ${res.status}` })) : { error: "network" }) as Step;
+      if (!res || !res.ok || data.error) {
+        // Timeouts are fine: copied files are kept, so just try again.
+        if (res && (res.status === 401 || res.status === 403)) {
+          setLog((l) => [...l, `Error: ${data.error}`]);
+          break;
+        }
+        errors++;
+        setLog((l) => [...l, `Slow round (${data.error}), trying again…`]);
+        if (errors >= 5) {
+          setLog((l) => [...l, "Stopped after 5 slow rounds. Press Start again to continue."]);
+          break;
+        }
+        continue;
       }
       setLog((l) => [
         ...l,
