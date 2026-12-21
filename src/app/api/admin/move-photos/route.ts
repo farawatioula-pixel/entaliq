@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { head, put } from "@vercel/blob";
+import { list, put } from "@vercel/blob";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { blobBaseUrl, SUPABASE_PUBLIC_PREFIX } from "@/lib/blob";
@@ -8,7 +8,9 @@ export const maxDuration = 300;
 
 const BUCKETS = ["avatars", "listing-images", "request-images", "attendee-cards"] as const;
 const OWNER_EMAILS = ["farawati.oula@gmail.com", "mountaliqorders@gmail.com"];
-const BATCH = 25;
+const BATCH = 30;
+const PARALLEL = 6;
+const TIME_BUDGET_MS = 40_000;
 
 type Admin = NonNullable<ReturnType<typeof createAdminClient>>;
 
@@ -52,11 +54,18 @@ export async function POST() {
     return NextResponse.json({ error: "Missing SUPABASE service key or BLOB_READ_WRITE_TOKEN" }, { status: 500 });
   }
 
-  // 1. Copy files that aren't in Blob yet.
-  let copied = 0;
-  let remaining = 0;
+  // 1. Find what's already in Blob (one listing, not one check per file).
+  const started = Date.now();
+  const existing = new Set<string>();
+  let cursor: string | undefined;
+  do {
+    const page = await list({ cursor, limit: 1000 });
+    for (const b of page.blobs) existing.add(b.pathname);
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+
+  const todo: { bucket: string; path: string }[] = [];
   let total = 0;
-  const failures: string[] = [];
   for (const bucket of BUCKETS) {
     let paths: string[] = [];
     try {
@@ -65,32 +74,39 @@ export async function POST() {
       continue; // bucket may not exist
     }
     total += paths.length;
-    for (const path of paths) {
-      const pathname = `${bucket}/${path}`;
-      const exists = await head(`${base}/${pathname}`).then(() => true).catch(() => false);
-      if (exists) continue;
-      if (copied >= BATCH) {
-        remaining++;
-        continue;
-      }
-      const { data, error } = await admin.storage.from(bucket).download(path);
-      if (error || !data) {
-        failures.push(pathname);
-        continue;
-      }
-      await put(pathname, Buffer.from(await data.arrayBuffer()), {
-        access: "public",
-        contentType: data.type || undefined,
-        addRandomSuffix: false,
-        allowOverwrite: true,
-        cacheControlMaxAge: 60 * 60 * 24 * 365,
-      });
-      copied++;
-    }
+    for (const path of paths) if (!existing.has(`${bucket}/${path}`)) todo.push({ bucket, path });
   }
 
-  if (remaining > 0) {
-    return NextResponse.json({ done: false, copied, remaining, total, failures });
+  // 2. Copy a batch, several at a time, stopping early if time runs short.
+  let copied = 0;
+  const failures: string[] = [];
+  const batch = todo.slice(0, BATCH);
+  for (let i = 0; i < batch.length; i += PARALLEL) {
+    if (Date.now() - started > TIME_BUDGET_MS) break;
+    await Promise.all(
+      batch.slice(i, i + PARALLEL).map(async ({ bucket, path }) => {
+        const pathname = `${bucket}/${path}`;
+        try {
+          const { data, error } = await admin.storage.from(bucket).download(path);
+          if (error || !data) throw error ?? new Error("empty");
+          await put(pathname, Buffer.from(await data.arrayBuffer()), {
+            access: "public",
+            contentType: data.type || undefined,
+            addRandomSuffix: false,
+            allowOverwrite: true,
+            cacheControlMaxAge: 60 * 60 * 24 * 365,
+          });
+          copied++;
+        } catch {
+          failures.push(pathname);
+        }
+      }),
+    );
+  }
+  const remaining = todo.length - copied - failures.length;
+
+  if (remaining > 0 || failures.length > 0) {
+    return NextResponse.json({ done: false, copied, remaining: remaining + failures.length, total, failures });
   }
 
   // 2. All files are in Blob: point the stored links at Blob.
