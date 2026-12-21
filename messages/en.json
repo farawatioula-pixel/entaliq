@@ -22,7 +22,8 @@
     "joinCta": "Join",
     "buyCta": "Buy",
     "sellCta": "Sell",
-    "news": "In the news"
+    "news": "In the news",
+    "jobs": "Jobs"
   },
   "common": {
     "close": "Close",
@@ -58,7 +59,8 @@
     "summitRecap": "Summit recap",
     "summitNews": "In the news",
     "guides": "Guides",
-    "followUs": "Follow us"
+    "followUs": "Follow us",
+    "jobs": "Jobs"
   },
   "launchCta": {
     "eyebrow": "Mountaliq marketplace",
@@ -998,5 +1000,20 @@
     "signup": "Create your account | Mountaliq",
     "forgotPassword": "Forgot password | Mountaliq",
     "resetPassword": "Choose a new password | Mountaliq"
+  },
+  "jobsPage": {
+    "metaTitle": "Jobs | Mountaliq",
+    "metaDescription": "Mountaliq is hiring trainers who can teach doctors, engineers and architects to use AI in their work.",
+    "title": "Jobs",
+    "jobTitle": "Mountaliq is hiring specialized AI trainers",
+    "intro": "Do you use AI in your profession every day, and can you teach it simply to others in your field? We want you with us.",
+    "fieldsLabel": "We are looking for trainers in:",
+    "fields": [
+      "AI for doctors",
+      "AI for engineers",
+      "AI for architects"
+    ],
+    "note": "Do you use AI in another profession? Apply too, and write your profession under field of expertise.",
+    "apply": "Apply here"
   }
 }
