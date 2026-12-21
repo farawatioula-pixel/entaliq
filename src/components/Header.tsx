@@ -19,7 +19,7 @@ export default function Header() {
   const [userId, setUserId] = useState<string | null | undefined>(undefined);
   const [scrolled, setScrolled] = useState(false);
 
-  const navGroups = [
+  const navGroups: { href: string; label: string; children: { href: string; label: string }[] }[] = [
     {
       href: "/marketplace",
       label: t("marketplace"),
@@ -34,6 +34,7 @@ export default function Header() {
         { href: "/trainers", label: t("trainers") },
       ],
     },
+    { href: "/jobs", label: t("jobs"), children: [] },
   ];
 
   useEffect(() => {
@@ -325,7 +326,7 @@ export default function Header() {
                   >
                     {group.label}
                   </Link>
-                  <ul className="ms-4 flex flex-col gap-1 border-s border-line ps-3">
+                  {group.children.length > 0 && <ul className="ms-4 flex flex-col gap-1 border-s border-line ps-3">
                     {group.children.map((child) => (
                       <li key={child.href}>
                         <Link
@@ -338,7 +339,7 @@ export default function Header() {
                         </Link>
                       </li>
                     ))}
-                  </ul>
+                  </ul>}
                 </li>
               );
             })}

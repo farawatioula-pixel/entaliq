@@ -32,6 +32,7 @@ export default function Footer() {
               <li><Link href="/about" className="hover:text-white">{t("about")}</Link></li>
               <li><Link href="/tracks" className="hover:text-white">{t("tracks")}</Link></li>
               <li><Link href="/trainers" className="hover:text-white">{t("trainers")}</Link></li>
+              <li><Link href="/jobs" className="hover:text-white">{t("jobs")}</Link></li>
               <li><Link href="/partners" className="hover:text-white">{t("partners")}</Link></li>
             </ul>
           </div>
